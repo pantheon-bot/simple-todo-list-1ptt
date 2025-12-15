@@ -20,7 +20,37 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Database Configuration
+## Todo List Application
+
+This template includes a fully functional todo list application with the following features:
+- Create new todo items
+- Mark todos as completed/incomplete
+- Delete todo items
+- Persistent storage in TiDB Cloud
+- Real-time UI updates
+
+### Database Setup
+
+Before using the application, you need to set up the database:
+
+1. Create a `.env.local` file with your TiDB Cloud connection string:
+   ```bash
+   DATABASE_URL=mysql://[user]:[password]@[host]/[database]
+   ```
+
+2. Run the migration to create the todos table:
+   ```bash
+   curl http://localhost:3000/api/migrate
+   ```
+
+   This creates the `todos` table with the following schema:
+   - `id` - Primary key (auto-increment)
+   - `title` - Todo item text
+   - `completed` - Boolean completion status
+   - `created_at` - Timestamp of creation
+   - `updated_at` - Timestamp of last update
+
+### Database Stack
 
 This template uses TiDB Cloud Serverless with the following stack:
 - **mysql2** - MySQL client for Node.js with connection pooling
